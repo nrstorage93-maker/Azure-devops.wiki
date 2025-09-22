@@ -29,6 +29,36 @@ du -sh /var/log/* | sort -h
 
 # Find deleted files still open by processes
 - lsof +L1
+Check disk usage:
+
+df -h /var/log
+
+
+If the partition is near full, you’ll want to reclaim space.
+
+Restart systemd-journald (safest way):
+
+systemctl restart systemd-journald
+
+
+This will close the deleted file, freeing up the 8 MB.
+
+Alternative (if restart not possible): Kill the process (not usually recommended):
+
+kill -HUP 55
+
+
+This forces journald to release file descriptors.
+
+🔹 Best Practice
+
+Don’t delete journal files manually. Instead, manage them with:
+
+journalctl --vacuum-time=7d     # keep last 7 days
+journalctl --vacuum-size=500M   # keep logs under 500MB
+
+
+This avoids leaving deleted-but-open files.
 
 The du command shows you what’s actually using space in directories, while df shows filesystem-level usage. 
 
