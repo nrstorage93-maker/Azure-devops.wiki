@@ -55,6 +55,7 @@ This forces journald to release file descriptors.
 Don’t delete journal files manually. Instead, manage them with:
 
 journalctl --vacuum-time=7d     # keep last 7 days
+
 journalctl --vacuum-size=500M   # keep logs under 500MB
 
 
