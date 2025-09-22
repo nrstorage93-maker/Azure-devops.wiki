@@ -23,6 +23,10 @@ This is why you need different commands to see the full picture:
 # Check actual directory sizes 
 - du -sh /var/log/*
 
+Tip: If you only want the largest logs in /var/log, you can combine with sort:
+
+du -sh /var/log/* | sort -h
+
 # Find deleted files still open by processes
 - lsof +L1
 
